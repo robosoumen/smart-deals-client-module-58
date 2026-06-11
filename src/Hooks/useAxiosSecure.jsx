@@ -13,7 +13,7 @@ const useAxiosSecure = () => {
   useEffect(()=> {
     const requestInterceptor = instance.interceptors.request.use((config) => {
     if (user?.accessToken) {
-      config.headers.authorization = `Bearer    ${user.accessToken}`;
+      config.headers.authorization = `Bearer ${user.accessToken}`;
     }
 
     // response interceptor
