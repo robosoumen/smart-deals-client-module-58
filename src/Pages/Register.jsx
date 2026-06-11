@@ -1,13 +1,17 @@
 import  { use } from "react";
 import { AuthContext } from "../Context/AuthContext";
+import { useLocation, useNavigate } from "react-router";
 
 const Register = () => {
     const {goggleSignIn} = use(AuthContext);
+    const navigate = useNavigate();
+    const location = useLocation();
    
     // google Sign Button Handler
     const handleGoogleSignIn = () => {
         goggleSignIn().then(result => {
             console.log('google sign Success', result.user);
+            navigate(location.state || '/')
             const newUser = {
                 name : result.user.displayName,
                 email : result.user.email,

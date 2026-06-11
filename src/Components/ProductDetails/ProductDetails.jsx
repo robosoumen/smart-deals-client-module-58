@@ -2,6 +2,7 @@ import React, { use, useEffect, useRef, useState } from "react";
 import { useLoaderData } from "react-router";
 import { AuthContext } from "../../Context/AuthContext";
 import Swal from "sweetalert2";
+import axios from "axios";
 
 const ProductDetails = () => {
   const { user } = use(AuthContext);
@@ -10,15 +11,24 @@ const ProductDetails = () => {
   const bidModalRef = useRef(null);
   //   console.log(product);
 
-  //   akti product er jonno katogulo bids poreche segulo get kore dhorar jonno euseEffect
-  useEffect(() => {
-    fetch(`http://localhost:5000/product/bids/${productId}`)
-      .then((res) => res.json())
-      .then((data) => {
-        console.log("bids for this data", data);
-        setBidData(data);
-      });
+  // with axios data load
+   useEffect(() => {
+   axios.get(`http://localhost:5000/product/bids/${productId}`)
+   .then(data => {
+    console.log('after axios get', data);
+    setBidData(data.data)
+   })
   }, [productId]);
+
+  //   akti product er jonno katogulo bids poreche segulo get kore dhorar jonno euseEffect
+  // useEffect(() => {
+  //   fetch(`http://localhost:5000/product/bids/${productId}`)
+  //     .then((res) => res.json())
+  //     .then((data) => {
+  //       console.log("bids for this data", data);
+  //       setBidData(data);
+  //     });
+  // }, [productId]);
 
   const handleBidModalRefButton = () => {
     bidModalRef.current.showModal();
